@@ -33,7 +33,7 @@ def select_input_device():
 # === INITIALIZE SERVICES ===
 init(project="ai-therapist-456121", location="us-central1")
 model = GenerativeModel("publishers/meta/models/llama-3.3-70b-instruct-maas")
-client = ElevenLabs(api_key="sk_9f9ea317311bc0c0f0da8e16a6127ad17fb34fe8d21b3bd6")
+client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
 hf_embeddings = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
 chroma_client = chromadb.Client()
 chroma_collection = chroma_client.get_or_create_collection(name="user_chat_memory")
